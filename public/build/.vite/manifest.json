@@ -1,0 +1,11 @@
+{
+  "assets/app.ts": {
+    "file": "assets/app-BghqWW82.js",
+    "name": "app",
+    "src": "assets/app.ts",
+    "isEntry": true,
+    "css": [
+      "assets/app-Bw0MjRVf.css"
+    ]
+  }
+}

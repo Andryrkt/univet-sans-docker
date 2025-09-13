@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Démo Vite + React + Stimulus
+{% endblock %}
+
+{% block body %}
+	<div class="container mt-5">
+		<h1>Démo Vite + React + Stimulus + Symfony</h1>
+
+		<div class="row">
+			<div class="col-md-6">
+				<h2>Composant React</h2>
+				<div data-react="HelloReact"></div>
+			</div>
+
+			<div class="col-md-6">
+				<h2>Contrôleur Stimulus</h2>
+				<div data-controller="hello">
+					<input type="text" data-hello-target="name" placeholder="Votre nom">
+					<button data-action="click->hello#greet" class="btn btn-primary">Dire bonjour</button>
+					<div data-hello-target="output"></div>
+				</div>
+			</div>
+		</div>
+
+		<div class="row mt-4">
+			<div class="col-12">
+				<h2>Informations</h2>
+				<div class="alert alert-info">
+					<p>
+						<strong>Vite :</strong>
+						Serveur de développement et bundler</p>
+					<p>
+						<strong>React :</strong>
+						Composants interactifs</p>
+					<p>
+						<strong>Stimulus :</strong>
+						Contrôleurs JavaScript légers</p>
+					<p>
+						<strong>Symfony :</strong>
+						Backend et templates</p>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{
+  "base": "/build/",
+  "entryPoints": {
+    "app": {
+      "css": [
+        "/build/assets/app-Bw0MjRVf.css"
+      ],
+      "dynamic": [],
+      "js": [
+        "/build/assets/app-BghqWW82.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "8.2.1",
+    8,
+    2,
+    1
+  ],
+  "viteServer": null
+}
