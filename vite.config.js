@@ -35,4 +35,14 @@ export default defineConfig({
   optimizeDeps: {
     include: ['@hotwired/stimulus'],
   },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        // Options pour les imports automatiques
+        includePaths: ['assets/styles'],
+        // Source maps pour le debug
+        sourceMap: true,
+      },
+    },
+  },
 });

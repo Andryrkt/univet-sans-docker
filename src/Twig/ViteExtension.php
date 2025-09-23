@@ -19,6 +19,7 @@ class ViteExtension extends AbstractExtension
     {
         return [
             new TwigFunction('vite_asset', [$this, 'getAssetUrl']),
+            new TwigFunction('vite_css_assets', [$this, 'getCssAssets']),
             new TwigFunction('vite_dev_server', [$this, 'getDevServerUrl']),
             new TwigFunction('vite_is_dev', [$this, 'isDev']),
         ];
@@ -27,6 +28,11 @@ class ViteExtension extends AbstractExtension
     public function getAssetUrl(string $entry): string
     {
         return $this->viteAssetService->getAssetUrl($entry);
+    }
+
+    public function getCssAssets(string $entry): array
+    {
+        return $this->viteAssetService->getCssAssets($entry);
     }
 
     public function getDevServerUrl(): ?string

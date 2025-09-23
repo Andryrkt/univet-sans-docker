@@ -1,0 +1,240 @@
+// Mixins SASS pour UniVet
+// ================================
+
+@use 'sass:color';
+@use 'variables' as *;
+
+// Mixin pour centrer un élément
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// Mixin pour centrer verticalement
+@mixin flex-center-vertical {
+    display: flex;
+    align-items: center;
+}
+
+// Mixin pour centrer horizontalement
+@mixin flex-center-horizontal {
+    display: flex;
+    justify-content: center;
+}
+
+// Mixin pour les boutons
+@mixin button-style($bg-color: $primary-color, $text-color: $white, $hover-color: null) {
+    background-color: $bg-color;
+    color: $text-color;
+    padding: $spacing-sm $spacing-md;
+    border-radius: $border-radius-md;
+    border: none;
+    cursor: pointer;
+    font-weight: $font-weight-medium;
+    font-size: $font-size-sm;
+    line-height: $line-height-tight;
+    transition: all $transition-normal;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-xs;
+
+    &:hover {
+        background-color: $hover-color or color.adjust($bg-color, $lightness: -10%);
+        transform: translateY(-1px);
+        box-shadow: $shadow-md;
+    }
+
+    &:active {
+        transform: translateY(0);
+        box-shadow: $shadow-sm;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+
+        &:hover {
+            transform: none;
+            box-shadow: none;
+        }
+    }
+}
+
+// Mixin pour les cartes
+@mixin card-style($padding: $spacing-xl) {
+    background: $white;
+    border-radius: $border-radius-lg;
+    box-shadow: $shadow-lg;
+    padding: $padding;
+    border: $border-width solid $gray-200;
+}
+
+// Mixin pour les inputs
+@mixin input-style {
+    width: 100%;
+    padding: $spacing-sm $spacing-md;
+    border: $border-width solid $gray-300;
+    border-radius: $border-radius-md;
+    font-size: $font-size-sm;
+    line-height: $line-height-normal;
+    transition: all $transition-normal;
+    background-color: $white;
+
+    &:focus {
+        outline: none;
+        border-color: $primary-color;
+        box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+    }
+
+    &:disabled {
+        background-color: $gray-100;
+        color: $text-muted;
+        cursor: not-allowed;
+    }
+
+    &::placeholder {
+        color: $text-muted;
+    }
+}
+
+// Mixin pour les labels
+@mixin label-style {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $text-primary;
+    margin-bottom: $spacing-xs;
+}
+
+// Mixin pour les messages d'erreur
+@mixin error-message {
+    color: $error-color;
+    font-size: $font-size-xs;
+    margin-top: $spacing-xs;
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+}
+
+// Mixin pour les icônes
+@mixin icon-style($size: 1rem, $color: $text-secondary) {
+    width: $size;
+    height: $size;
+    color: $color;
+    flex-shrink: 0;
+}
+
+// Mixin pour les conteneurs de formulaires
+@mixin form-container {
+    @include flex-center;
+    min-height: 100vh;
+    padding: $spacing-xl;
+    background-color: $gray-50;
+}
+
+// Mixin pour les cartes de formulaires
+@mixin form-card {
+    @include card-style;
+    max-width: 28rem;
+    width: 100%;
+    margin: 0 auto;
+}
+
+// Mixin pour les conteneurs d'icônes
+@mixin icon-container($size: 4rem, $bg-color: $primary-light) {
+    @include flex-center;
+    height: $size;
+    width: $size;
+    border-radius: $border-radius-full;
+    background-color: $bg-color;
+    margin: 0 auto $spacing-lg;
+}
+
+// Mixin pour les animations de chargement
+@mixin loading-spinner($size: 1rem, $color: $primary-color) {
+    width: $size;
+    height: $size;
+    border: 2px solid rgba($color, 0.2);
+    border-top: 2px solid $color;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+// Mixin pour les breakpoints responsive
+@mixin respond-to($breakpoint) {
+    @if $breakpoint ==xs {
+        @media (max-width: $breakpoint-xs) {
+            @content;
+        }
+    }
+
+    @if $breakpoint ==sm {
+        @media (max-width: $breakpoint-sm) {
+            @content;
+        }
+    }
+
+    @if $breakpoint ==md {
+        @media (max-width: $breakpoint-md) {
+            @content;
+        }
+    }
+
+    @if $breakpoint ==lg {
+        @media (max-width: $breakpoint-lg) {
+            @content;
+        }
+    }
+
+    @if $breakpoint ==xl {
+        @media (max-width: $breakpoint-xl) {
+            @content;
+        }
+    }
+}
+
+// Mixin pour les animations
+@mixin fade-in($duration: $transition-normal) {
+    animation: fadeIn $duration ease-in-out;
+}
+
+@mixin slide-up($duration: $transition-normal) {
+    animation: slideUp $duration ease-out;
+}
+
+// Animations keyframes
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

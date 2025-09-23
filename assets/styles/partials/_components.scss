@@ -1,0 +1,372 @@
+// Composants SASS pour UniVet
+// ================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Boutons personnalisés
+.btn {
+    @include button-style();
+
+    &--primary {
+        @include button-style($primary-color, $white, $primary-hover);
+    }
+
+    &--secondary {
+        @include button-style($secondary-color, $white, $secondary-hover);
+    }
+
+    &--success {
+        @include button-style($success-color, $white, $success-hover);
+    }
+
+    &--error {
+        @include button-style($error-color, $white, $error-hover);
+    }
+
+    &--warning {
+        @include button-style($warning-color, $white, $warning-hover);
+    }
+
+    &--info {
+        @include button-style($info-color, $white, $info-hover);
+    }
+
+    &--outline {
+        background-color: transparent;
+        border: $border-width solid $primary-color;
+        color: $primary-color;
+
+        &:hover {
+            background-color: $primary-color;
+            color: $white;
+        }
+    }
+
+    &--sm {
+        padding: $spacing-xs $spacing-sm;
+        font-size: $font-size-xs;
+    }
+
+    &--lg {
+        padding: $spacing-md $spacing-lg;
+        font-size: $font-size-lg;
+    }
+
+    &--full {
+        width: 100%;
+    }
+}
+
+// Cartes personnalisées
+.card {
+    @include card-style;
+
+    &--elevated {
+        box-shadow: $shadow-xl;
+    }
+
+    &--flat {
+        box-shadow: none;
+        border: $border-width solid $gray-200;
+    }
+
+    &--compact {
+        padding: $spacing-md;
+    }
+
+    &--spacious {
+        padding: $spacing-2xl;
+    }
+}
+
+// Formulaires personnalisés
+.form {
+    &-container {
+        @include form-container;
+    }
+
+    &-card {
+        @include form-card;
+    }
+
+    &-group {
+        margin-bottom: $spacing-lg;
+    }
+
+    &-label {
+        @include label-style;
+
+        &--required::after {
+            content: ' *';
+            color: $error-color;
+        }
+    }
+
+    &-input {
+        @include input-style;
+
+        &--error {
+            border-color: $error-color;
+
+            &:focus {
+                border-color: $error-color;
+                box-shadow: 0 0 0 3px rgba($error-color, 0.1);
+            }
+        }
+
+        &--success {
+            border-color: $success-color;
+
+            &:focus {
+                border-color: $success-color;
+                box-shadow: 0 0 0 3px rgba($success-color, 0.1);
+            }
+        }
+    }
+
+    &-error {
+        @include error-message;
+    }
+
+    &-help {
+        color: $text-muted;
+        font-size: $font-size-xs;
+        margin-top: $spacing-xs;
+    }
+}
+
+// Icônes personnalisées
+.icon {
+    &-container {
+        @include icon-container;
+
+        &--sm {
+            @include icon-container(2rem, $primary-light);
+        }
+
+        &--lg {
+            @include icon-container(6rem, $primary-light);
+        }
+
+        &--success {
+            background-color: $success-light;
+            color: $success-color;
+        }
+
+        &--error {
+            background-color: $error-light;
+            color: $error-color;
+        }
+
+        &--warning {
+            background-color: $warning-light;
+            color: $warning-color;
+        }
+    }
+
+    &-loading {
+        @include loading-spinner;
+    }
+}
+
+// Messages d'alerte
+.alert {
+    padding: $spacing-md;
+    border-radius: $border-radius-md;
+    margin-bottom: $spacing-md;
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-sm;
+
+    &--success {
+        background-color: $success-light;
+        color: $success-hover;
+        border: $border-width solid $success-color;
+    }
+
+    &--error {
+        background-color: $error-light;
+        color: $error-hover;
+        border: $border-width solid $error-color;
+    }
+
+    &--warning {
+        background-color: $warning-light;
+        color: $warning-hover;
+        border: $border-width solid $warning-color;
+    }
+
+    &--info {
+        background-color: $info-light;
+        color: $info-hover;
+        border: $border-width solid $info-color;
+    }
+
+    &__icon {
+        @include icon-style(1.25rem);
+        flex-shrink: 0;
+        margin-top: 0.125rem;
+    }
+
+    &__content {
+        flex: 1;
+    }
+
+    &__title {
+        font-weight: $font-weight-semibold;
+        margin-bottom: $spacing-xs;
+    }
+
+    &__message {
+        font-size: $font-size-sm;
+        line-height: $line-height-normal;
+    }
+}
+
+// Navigation
+.nav {
+    background-color: $white;
+    box-shadow: $shadow-sm;
+    border-bottom: $border-width solid $gray-200;
+
+    &__container {
+        max-width: $breakpoint-xl;
+        margin: 0 auto;
+        padding: 0 $spacing-md;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 4rem;
+    }
+
+    &__brand {
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        color: $text-primary;
+        text-decoration: none;
+
+        &:hover {
+            color: $primary-color;
+        }
+    }
+
+    &__menu {
+        display: flex;
+        align-items: center;
+        gap: $spacing-lg;
+    }
+
+    &__link {
+        color: $text-secondary;
+        text-decoration: none;
+        font-weight: $font-weight-medium;
+        transition: color $transition-normal;
+
+        &:hover {
+            color: $primary-color;
+        }
+
+        &--active {
+            color: $primary-color;
+        }
+    }
+}
+
+// Utilitaires
+.text {
+    &-center {
+        text-align: center;
+    }
+
+    &-left {
+        text-align: left;
+    }
+
+    &-right {
+        text-align: right;
+    }
+
+    &-primary {
+        color: $text-primary;
+    }
+
+    &-secondary {
+        color: $text-secondary;
+    }
+
+    &-muted {
+        color: $text-muted;
+    }
+
+    &-success {
+        color: $success-color;
+    }
+
+    &-error {
+        color: $error-color;
+    }
+
+    &-warning {
+        color: $warning-color;
+    }
+
+    &-info {
+        color: $info-color;
+    }
+}
+
+.mb {
+    &-0 {
+        margin-bottom: 0;
+    }
+
+    &-1 {
+        margin-bottom: $spacing-xs;
+    }
+
+    &-2 {
+        margin-bottom: $spacing-sm;
+    }
+
+    &-3 {
+        margin-bottom: $spacing-md;
+    }
+
+    &-4 {
+        margin-bottom: $spacing-lg;
+    }
+
+    &-5 {
+        margin-bottom: $spacing-xl;
+    }
+}
+
+.mt {
+    &-0 {
+        margin-top: 0;
+    }
+
+    &-1 {
+        margin-top: $spacing-xs;
+    }
+
+    &-2 {
+        margin-top: $spacing-sm;
+    }
+
+    &-3 {
+        margin-top: $spacing-md;
+    }
+
+    &-4 {
+        margin-top: $spacing-lg;
+    }
+
+    &-5 {
+        margin-top: $spacing-xl;
+    }
+}

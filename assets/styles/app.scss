@@ -1,0 +1,340 @@
+// Import des partiels SASS (syntaxe moderne)
+@use 'partials/variables' as *;
+@use 'partials/mixins' as *;
+@use 'partials/layout' as *;
+@use 'partials/components' as *;
+
+// Configuration Tailwind CSS
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+// Styles globaux personnalisés
+body {
+    font-family: $font-family-sans;
+    line-height: $line-height-normal;
+    color: $text-primary;
+    background-color: $gray-50;
+}
+
+// Styles pour les liens
+a {
+    color: $primary-color;
+    text-decoration: none;
+    transition: color $transition-normal;
+
+    &:hover {
+        color: $primary-hover;
+    }
+}
+
+// Styles pour les titres
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: $font-weight-semibold;
+    line-height: $line-height-tight;
+    color: $text-primary;
+    margin-bottom: $spacing-md;
+}
+
+h1 {
+    font-size: $font-size-4xl;
+}
+
+h2 {
+    font-size: $font-size-3xl;
+}
+
+h3 {
+    font-size: $font-size-2xl;
+}
+
+h4 {
+    font-size: $font-size-xl;
+}
+
+h5 {
+    font-size: $font-size-lg;
+}
+
+h6 {
+    font-size: $font-size-base;
+}
+
+// Styles pour les paragraphes
+p {
+    margin-bottom: $spacing-md;
+    line-height: $line-height-relaxed;
+}
+
+// Styles pour les listes
+ul,
+ol {
+    margin-bottom: $spacing-md;
+    padding-left: $spacing-lg;
+}
+
+li {
+    margin-bottom: $spacing-xs;
+}
+
+// Styles pour les tableaux
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: $spacing-md;
+}
+
+th,
+td {
+    padding: $spacing-sm $spacing-md;
+    text-align: left;
+    border-bottom: $border-width solid $gray-200;
+}
+
+th {
+    font-weight: $font-weight-semibold;
+    background-color: $gray-50;
+}
+
+// Styles pour les codes
+code {
+    background-color: $gray-100;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-sm;
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+}
+
+pre {
+    background-color: $gray-100;
+    padding: $spacing-md;
+    border-radius: $border-radius-md;
+    overflow-x: auto;
+    margin-bottom: $spacing-md;
+
+    code {
+        background-color: transparent;
+        padding: 0;
+    }
+}
+
+// Styles pour les images
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: $border-radius-md;
+}
+
+// Styles pour les formulaires globaux
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+// Focus visible pour l'accessibilité
+*:focus-visible {
+    outline: 2px solid $primary-color;
+    outline-offset: 2px;
+}
+
+// Styles pour les scrollbars (Webkit)
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: $gray-100;
+    border-radius: $border-radius-sm;
+}
+
+::-webkit-scrollbar-thumb {
+    background: $gray-400;
+    border-radius: $border-radius-sm;
+
+    &:hover {
+        background: $gray-500;
+    }
+}
+
+// Styles pour la sélection de texte
+::selection {
+    background-color: rgba($primary-color, 0.2);
+    color: $text-primary;
+}
+
+// Styles spécifiques pour la page de connexion
+.login-page {
+    // Centrage parfait du formulaire
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh; // Support pour les nouvelles unités viewport
+
+    // Animation d'entrée pour le conteneur principal
+    .login-container {
+        animation: slideInUp 0.8s ease-out;
+        margin: auto; // Centrage supplémentaire
+        max-width: 28rem; // 448px - largeur optimale pour le formulaire
+        width: 100%;
+    }
+
+    // Animation pour les éléments de fond
+    .bg-decoration {
+        animation: float 6s ease-in-out infinite;
+
+        &:nth-child(2) {
+            animation-delay: 2s;
+            animation-direction: reverse;
+        }
+    }
+
+    // Animation pour l'icône
+    .login-icon {
+        animation: bounceIn 1s ease-out 0.5s both;
+    }
+
+    // Animation pour les champs de formulaire
+    .form-field {
+        animation: fadeInUp 0.6s ease-out;
+
+        &:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        &:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        &:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+    }
+
+    // Animation pour le bouton
+    .submit-button {
+        animation: fadeInUp 0.6s ease-out 0.4s both;
+    }
+
+    // Centrage responsive pour différentes tailles d'écran
+    @media (max-width: 640px) {
+        padding: 1rem;
+
+        .login-container {
+            max-width: 100%;
+            margin: 1rem;
+        }
+    }
+
+    @media (min-width: 641px) and (max-width: 1024px) {
+        padding: 2rem;
+
+        .login-container {
+            max-width: 24rem; // 384px sur tablette
+        }
+    }
+
+    @media (min-width: 1025px) {
+        padding: 3rem;
+
+        .login-container {
+            max-width: 28rem; // 448px sur desktop
+        }
+    }
+}
+
+// Animations personnalisées
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+
+    70% {
+        transform: scale(0.9);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+// Styles pour les effets de glassmorphism
+.glass-effect {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+// Styles pour les gradients animés
+.gradient-text {
+    background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c);
+    background-size: 400% 400%;
+    animation: gradientShift 3s ease infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
